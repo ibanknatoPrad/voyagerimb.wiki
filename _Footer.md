@@ -38,7 +38,24 @@
 
 ![სურათი 4: Audacity-ის გამოყენებით, არხების დაყოფა შესაძლებელია ორ მონო ფაილად.](https://raw.githubusercontent.com/ibanknatoPrad/voyagerimb/refs/heads/master/doc/imgs/mono_file.jpg)
 
-მიუხედავად იმისა, რომ Audacity-ს შეუძლია ეკრანზე სიგნალის ვიზუალური წარმოდგენის ჩვენება, უმჯობესია გამოიყენოთ მონაცემთა ვიზუალიზაციისთვის განკუთვნილი ინსტრუმენტები. სწორედ აქ გამოირჩევიან Python მისი გამოყენების სიმარტივისა და მონაცემთა ანალიზისთვის განკუთვნილი მრავალი ბიბლიოთეკის გამო. პირველი დავალება, რომელიც Python-ის გამოყენებით უნდა შევასრულოთ, არის [PCM](https://en.wikipedia.org/wiki/Pulse-code_modulation) მონაცემებზე წვდომა მონოფონიურ .wav ფაილებში. ეს მარტივად მიიღწევა [Scipy](https://www.scipy.org/scipylib/index.html) პაკეტის გამოყენებით:
+მიუხედავად იმისა, რომ Audacity-ს შეუძლია ეკრანზე სიგნალის ვიზუალური წარმოდგენის ჩვენება, უმჯობესია გამოიყენოთ მონაცემთა ვიზუალიზაციისთვის განკუთვნილი ინსტრუმენტები. სწორედ აქ გამოირჩევიან Python მისი გამოყენების სიმარტივისა და მონაცემთა ანალიზისთვის განკუთვნილი მრავალი ბიბლიოთეკის გამო. პირველი დავალება, რომელიც Python-ის გამოყენებით უნდა შევასრულოთ, არის [PCM](https://en.wikipedia.org/wiki/Pulse-code_modulation) მონაცემებზე წვდომა მონოფონიურ .wav ფაილებში. ეს მარტივად მიიღწევა [1. Scipy](https://www.scipy.org/scipylib/index.html) , [2. SciPy_on_webarchive](https://web.archive.org/web/20130615015932/https://scipy.org/scipylib/index.html) on Scipy page described releases now on https://github.com/scipy/scipy/releases#release-v1.17.1  , related link list:
+
+https://projects.scipy.org/install.html
+
+https://stackoverflow.com/questions/1517129/how-do-i-install-scipy-on-64-bit-windows
+
+"9 pers TEA SET": https://github.com/scipy/archive
+
+https://web.archive.org/web/20231102171442/https://www.lfd.uci.edu/~gohlke/pythonlibs/
+
+https://web.archive.org/web/20231217230354/https://pip.pypa.io/en/latest/user_guide/
+
+https://pip.pypa.io/en/latest/user_guide/
+
+
+
+
+ეს მარტივად მიიღწევა [SciPy_on_webarchive](https://web.archive.org/web/20130615015932/https://scipy.org/scipylib/index.html) პაკეტის გამოყენებით :
 
 import scipy.io.wavfile
 

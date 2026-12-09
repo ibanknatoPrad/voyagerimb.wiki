@@ -3,7 +3,7 @@
 
 In 1977 NASA sent into space the famous Voyager I and II spaceprobes. A message to any future alien species that could find the probes was attached to the probes, as a golden phonographic disk containing samples of sounds of planet Earth, including greetings, music and a collection of images depicting many aspects of the Earth existence. 
 
-![Figure 1: The Golden disk (source: NASA).](doc/imgs/golden_disk.jpg)
+![Figure 1: The Golden disk (source: NASA).](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/golden_disk.jpg)
 
 
 Being the disks carriers of sound, the images had to be encoded in an audio signal, in the shape of soundwaves representing consecutive scanlines of the images, in a similar fashion that the method used to broadcast TV.
@@ -14,18 +14,18 @@ Recently, a team leaded by David Pescovitz gained access to the original master 
 
 In order to decode the images, the graphic instructions of the Golden Disk cover should be enough to begin with. In them, indications are provided indicating the analog nature of the recording, the way of how the disk must be played, the general layout of the audio signal representing consecutive scanlines of an image, the number of scanlines constituing an image, and the appearance of a calibration image (a circle), which would indicate that the signal is correctly decoded. 
 
-![Figure 2: Golden Disk Cover with instructions (source: NASA)](doc/imgs/cover.jpg)
+![Figure 2: Golden Disk Cover with instructions (source: NASA)](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/cover.jpg)
 
 
 Looking at the instructions on the cover, the wave shapes are the first clue of the nature of the data: 
 
-![Figure 5: Signal wave form, according the cover instructions](doc/imgs/cover_waveforms.png)
+![Figure 5: Signal wave form, according the cover instructions](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/cover_waveforms.png)
 
 So, according this, the signal seems to be composed by consecutive packages of data where, presumingly, the amplitude of the weave peaks of each package represent the encoded infomation of the record. The binary values above each package suggest indicate an order of appearance to each package.
 
 Looking further in the plate, more information is provided:
 
-![Figure 6: Image structure, according the cover instructions](doc/imgs/cover_image_layout.png)
+![Figure 6: Image structure, according the cover instructions](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/cover_image_layout.png)
 
 A layout suggesting that apparently, an image is build up from of many of these consecutive packages, stacked one after the other. The layout show at the end of the image the binary value 1000000000, which translates to 512 in decimal. This suggests that an image is composed by 512 packages of data. The figure of the circle indicates that such image should appear if the reading process is done properly.
 
@@ -38,9 +38,9 @@ In order to save space, NASA decided to take advantage of the stereo sound of th
 
 So out first analysis tool, is any decent audio editing software - in my case I used [Audacity](http://www.audacityteam.org)-. Using this software,the stereo channels can be splitted into two monophonic files, still preserving the same sampling quality.
 
-![Figure 3: Stereo record. NASA encoded two sets of images in the left and right channels of the recording.](doc/imgs/stereo_file.jpg)
+![Figure 3: Stereo record. NASA encoded two sets of images in the left and right channels of the recording.](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/stereo_file.jpg)
 
-![Figure 4: Using Audacity, the channels can be separated into two monophonic files.](doc/imgs/mono_file.jpg)
+![Figure 4: Using Audacity, the channels can be separated into two monophonic files.](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/mono_file.jpg)
 
 Albeit Audacity can show in screen a visual representation of the signal, it is better to appeal to especifically designed tools for data visualizing. Here, the Python language shines due to its simplicity of use and the lot of data analysis libraries it contains. A first task to achieve with Python is to access the contents of the [PCM data](https://en.wikipedia.org/wiki/Pulse-code_modulation) within the monophonic .wav files. This is easily done using the [Scipy](https://www.scipy.org/scipylib/index.html) package:
 
@@ -63,30 +63,30 @@ Visualizing the data is also straightforward by using the [Matplotlib](https://m
 
 This yields this plot:
 
-![Figure 5: Initial plot of audio data](doc/imgs/plot_signal0.png)
+![Figure 5: Initial plot of audio data](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/plot_signal0.png)
 
 Seems nothing! In fact it seems the natural background very low noise of the beggining of the unrecorded tape. However, around the sample number 1412377 (about 3.67 seconds) the signal shows up:
 
-![Figure 6: Initial plot of audio data](doc/imgs/plot_signal1.png)
+![Figure 6: Initial plot of audio data](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/plot_signal1.png)
 
 Seems interesting. At the offset 5997775 (15.6 sec) we can see a series of pulses similar to the one indicated in the cover instructions (figure 5):
 
-![Figure 7: Audio data indicating the start of an image](doc/imgs/plot_signal2.png) 
+![Figure 7: Audio data indicating the start of an image](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/plot_signal2.png) 
 
 At offset 6227756 (16.2 sec) the signal shape get more stable:
 
-![(Figure 8)](doc/imgs/plot_signal3.png)
+![(Figure 8)](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/plot_signal3.png)
 
 However, the sections of the signal that whould carry the image information seem flat.  Do they represent, perhaps, parts of the image with no color? Looking further, at the offset 6461137 (16.8 sec) we see that, effectively, two pulses appear in the signal, indicating the presence of "pixels":
 
-![Figure 9: signal peaks representing "pixels".](doc/imgs/plot_signal5.png)
+![Figure 9: signal peaks representing "pixels".](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/plot_signal5.png)
 
 Comparing, however, the signal layout with that of the cover instructions, it seems that in the cover, the sign of the y-axis is inverted, as the big pulses (those who take a value higher than 0.2) should make part of the "square" pulses sections that, according the cover should take a negative value. Change the sign to the retrieved data is straightforward:
 
 
     chunk = -data[offset:offset+10000]
 
-![Figure 10: Inverting the sign the signal is more similar to the cover instructions](doc/imgs/plot_signal_inverted_compared_with_cover.png)
+![Figure 10: Inverting the sign the signal is more similar to the cover instructions](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/plot_signal_inverted_compared_with_cover.png)
 
 Figure 9 shows how changing the sign, the retrieved signal and the cover image seem to match. Could this be a misleading clue to the extraterrestrials? May be not. Remember that, representing the positive axis in the up direction is just a human convention, doing it in the opposite way is equally correct, from a mathematical point of view. However, is annonyng that the cover does not indicate what is *our* way of representation. The aliens will face the ambiguity to decode two versions of the color of a pixel: is white, or is it black?
 
@@ -106,13 +106,13 @@ Visualizing the contents of the 2D array as an image is done thanks to Matplotli
 
 which yields:
 
-![Figure 10: First image decoded](doc/imgs/circle_1.png)
+![Figure 10: First image decoded](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/circle_1.png)
 
 Bingo! Our first image appears in the screen: the calibration circle described in the cover (just imagine the extraterrestrials' excitement!) However, the image is not entirely aligned, which suggest that we must calibrate the value for SLW. Playing a bit, this the displayed image with values for SLW of 3196, 3197, and 3198 respectively:
 
-![Figure 11: Calibration using SLW=3196](doc/imgs/decoded_image_SLW_3196.png)
-![Figure 12: Calibration using SLW=3197](doc/imgs/decoded_image_SLW_3197.png)
-![Figure 13: Calibration using SLW=3198](doc/imgs/decoded_image_SLW_3198.png)
+![Figure 11: Calibration using SLW=3196](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/decoded_image_SLW_3196.png)
+![Figure 12: Calibration using SLW=3197](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/decoded_image_SLW_3197.png)
+![Figure 13: Calibration using SLW=3198](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/decoded_image_SLW_3198.png)
 
 3197 seems to be the best aligment, however it is not the most perfect one, which means that the correct value for SLW lies between 3197 and 3198, which poses a problem as by nature, the value of SLW should be an integer value. Instead of writing a sofisticated algorithm to detect and align each line scan,  a poor's man approach could introduce a correction factor that would help to align "in average" the image:
 
@@ -124,11 +124,11 @@ Bingo! Our first image appears in the screen: the calibration circle described i
         image_data.append(data[int(offset):int(offset)+scan_width])
         offset += scan_width + adjust_offset
 
-![Figure 14: Calibration using SLW=3197, adjust = 0.4](doc/imgs/decoded_image_SLW_3197_adj04.png)
+![Figure 14: Calibration using SLW=3197, adjust = 0.4](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/decoded_image_SLW_3197_adj04.png)
 
 Albeit it is not a perfect result, it is quite acceptable. Unfortunately, it seems that the analog equipment used to encode the images was not entirely precise, as the `adjust_offset` varies from image to image, for example, the iconic image:
 
-![Figure 15: Father and Son](doc/imgs/father_and_son.png)
+![Figure 15: Father and Son](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/father_and_son.png)
 
 needs an `adjust_offset: -1.9` , its other parameters are `offset: 104178442` , `scan_width: 3197` and `SLW: 512`
 
@@ -157,7 +157,7 @@ In order to launch the utility just type:
 
 This window should appear:
 
-![Figure 16: golddib.py utility](doc/imgs/browser.png)
+![Figure 16: golddib.py utility](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/browser.png)
 
 ### description of the menus:
 
@@ -195,7 +195,7 @@ Below the decoded image, the browser displays the signal of the scan line indica
 
 #### Offset
 
-![Figure 16: Offset box](doc/imgs/offset_box.png)
+![Figure 16: Offset box](https://github.com/ibanknatoPrad/voyagerimb/tree/master/doc/imgs/offset_box.png)
 
 This box deserves a more detailed explanation. As discussed before, the offset describes the location in the audio file where to start to read samples to decode the image. The numerical entry holds this value. The other buttons are designed to jump forward (**add**) or backward (**sub**) along the audio data in "convenient" intervals:
 
